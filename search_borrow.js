@@ -1,18 +1,23 @@
-function search(x, target){
-    for (let i = 0; i < x.length; i++) {
-        if (x[i].id === target) {
-            return 'Book Found';
-        }
-    }
-    return 'Book Not Found';
-};
+import { books } from "./script.js";
 
-function borrow(x){
-    if(!x.borrowed){
-        x.borrowed = True
-    } else{
-        console.log("Book already burrowed")
+export function search(x, target) {
+  for (let i = 0; i < x.length; i++) {
+    if (x[i].id === target) {
+      return x[i];
     }
+  }
+  return "Book Not Found";
 }
 
-export default [search, borrow]
+export function borrow(id) {
+  const book = books.find((book) => book.id === id);
+
+  if (!book.borrowed) {
+    book.borrowed = true;
+    console.log("Book Borrowed:", book);
+  } else {
+    console.log("Book already burrowed");
+  }
+}
+
+// export default [search, borrow]
